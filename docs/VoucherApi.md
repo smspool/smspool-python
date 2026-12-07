@@ -167,7 +167,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **voucher_generate**
-> object voucher_generate(amount)
+> object voucher_generate(amount, idempotency_key=idempotency_key)
 
 Generate voucher
 
@@ -201,10 +201,11 @@ with smspool_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = smspool_sdk.VoucherApi(api_client)
     amount = 3.4 # float | The amount per promocode
+    idempotency_key = '3f1c2c0e-7d5b-4a52-9a53-1f6f0f0f2b11' # str |  (optional)
 
     try:
         # Generate voucher
-        api_response = api_instance.voucher_generate(amount)
+        api_response = api_instance.voucher_generate(amount, idempotency_key=idempotency_key)
         print("The response of VoucherApi->voucher_generate:\n")
         pprint(api_response)
     except Exception as e:
@@ -219,6 +220,7 @@ with smspool_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **amount** | **float**| The amount per promocode | 
+ **idempotency_key** | **str**|  | [optional] 
 
 ### Return type
 
