@@ -34,6 +34,10 @@ To use this endpoint, send an HTTP POST request to the provided URL with the nec
 
 Make sure to handle any errors that may occur during the lookup process and check the `success` field in the response to determine the outcome of the operation.
 
+A lookup costs $0.01. When the lookup fails (`success: false`) the charge is returned and the response carries `refunded: true`.
+
+`phonenumber` is the number with its country code; a leading `+`, spaces and dashes are ignored.
+
 ### Example
 
 * Bearer Authentication (bearerAuth):

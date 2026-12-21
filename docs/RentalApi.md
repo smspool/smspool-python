@@ -23,7 +23,7 @@ Method | HTTP request | Description
 
 
 # **purchase_rental**
-> object purchase_rental(id, days, service_id=service_id, create_token=create_token, city=city, state=state, zipcode=zipcode)
+> object purchase_rental(id, days, idempotency_key=idempotency_key, service_id=service_id, create_token=create_token, city=city, state=state, zipcode=zipcode)
 
 Order Rental
 
@@ -58,6 +58,7 @@ with smspool_sdk.ApiClient(configuration) as api_client:
     api_instance = smspool_sdk.RentalApi(api_client)
     id = 56 # int | Rental ID retrieved from Retrieve Rental IDs
     days = 56 # int | 
+    idempotency_key = '3f1c2c0e-7d5b-4a52-9a53-1f6f0f0f2b11' # str |  (optional)
     service_id = 56 # int | Optional value on which service you'd purchase the rental for (optional)
     create_token = 56 # int | Create a rental token which allows you to share this specific rental (optional)
     city = 'city_example' # str |  (optional)
@@ -66,7 +67,7 @@ with smspool_sdk.ApiClient(configuration) as api_client:
 
     try:
         # Order Rental
-        api_response = api_instance.purchase_rental(id, days, service_id=service_id, create_token=create_token, city=city, state=state, zipcode=zipcode)
+        api_response = api_instance.purchase_rental(id, days, idempotency_key=idempotency_key, service_id=service_id, create_token=create_token, city=city, state=state, zipcode=zipcode)
         print("The response of RentalApi->purchase_rental:\n")
         pprint(api_response)
     except Exception as e:
@@ -82,6 +83,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| Rental ID retrieved from Retrieve Rental IDs | 
  **days** | **int**|  | 
+ **idempotency_key** | **str**|  | [optional] 
  **service_id** | **int**| Optional value on which service you&#39;d purchase the rental for | [optional] 
  **create_token** | **int**| Create a rental token which allows you to share this specific rental | [optional] 
  **city** | **str**|  | [optional] 
@@ -109,6 +111,7 @@ Name | Type | Description  | Notes
 **400** | Error |  -  |
 **401** | Malformed API key |  -  |
 **403** | Unknown or revoked API key |  -  |
+**409** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -810,6 +813,8 @@ This endpoint does not need any parameter.
 
 Retrieve Rental Messages
 
+Successful answers are cached for 3 seconds per rental, so polling faster than that returns the same data.
+
 ### Example
 
 * Bearer Authentication (bearerAuth):
@@ -1020,6 +1025,8 @@ No authorization required
 
 Retrieve Rental Status
 
+Successful answers are cached for 3 seconds per rental, so polling faster than that returns the same data.
+
 ### Example
 
 * Bearer Authentication (bearerAuth):
@@ -1181,6 +1188,7 @@ Retrieve Rental Stock
 
 ### Example
 
+* Bearer Authentication (bearerAuth):
 
 ```python
 import smspool_sdk
@@ -1193,6 +1201,15 @@ configuration = smspool_sdk.Configuration(
     host = "https://api.smspool.net"
 )
 
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: bearerAuth
+configuration = smspool_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
 
 # Enter a context with an instance of the API client
 with smspool_sdk.ApiClient(configuration) as api_client:
@@ -1228,7 +1245,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-No authorization required
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -1240,6 +1257,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**401** | Malformed API key |  -  |
+**403** | Unknown or revoked API key |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
